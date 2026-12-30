@@ -34,8 +34,10 @@ Repeated or serious violations may result in temporary or permanent exclusion fr
 
 \## Reporting
 
-If you experience or witness unacceptable behaviour, contact the repository owner through the contact options available on their GitHub profile.
+If you experience or witness unacceptable behaviour, report it privately by emailing the repository maintainer using the public contact email listed on the maintainer's GitHub profile:
 
-Please include relevant details and links where possible. Avoid sharing sensitive personal information in public GitHub Issues or Pull Requests.
+https://github.com/Swayam-TheCoder
 
-Reports will be reviewed by the repository owner, who will determine appropriate action while respecting the privacy of those involved.
+Please include relevant details and supporting links where possible. Avoid sharing sensitive personal information in public GitHub Issues or Pull Requests.
+
+Reports will be reviewed by the repository maintainer, who will determine appropriate action while respecting the privacy of those involved.
