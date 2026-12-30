@@ -16,15 +16,19 @@ Shadow API provides configurable mock HTTP endpoints so frontend and integration
 ## 3. Logical components
 
 ### Dashboard
+
 React + TypeScript UI. It calls the control-plane API; it should not connect directly to MongoDB.
 
 ### Control plane
+
 Express + TypeScript application responsible for authentication, authorization, project management, endpoint configuration and specification import.
 
 ### Mock runtime
+
 A controlled request-serving component. For the first version it may run in the same Node.js process as the control plane, but its routing and response logic should be isolated in modules so it can be separated later if justified.
 
 ### Persistence
+
 MongoDB stores durable configuration. Avoid storing executable user-provided code. Store JSON data and validated configuration.
 
 ## 4. Request lifecycle
@@ -41,12 +45,14 @@ Unknown routes should return a documented 404 response. Invalid runtime configur
 ## 5. Initial data model (draft)
 
 ### User
+
 - `_id`
 - `email` (unique, normalized)
 - `passwordHash` (only if password authentication is selected)
 - timestamps
 
 ### Project
+
 - `_id`
 - `ownerId`
 - `name`
@@ -54,6 +60,7 @@ Unknown routes should return a documented 404 response. Invalid runtime configur
 - timestamps
 
 ### Endpoint
+
 - `_id`
 - `projectId`
 - `method`
@@ -62,6 +69,7 @@ Unknown routes should return a documented 404 response. Invalid runtime configur
 - timestamps
 
 ### MockResponse
+
 - `_id`
 - `endpointId`
 - `statusCode`

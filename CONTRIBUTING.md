@@ -1,93 +1,149 @@
-# Contributing to Shadow API
+﻿# Contributing to Shadow API
 
-Thank you for considering a contribution! Shadow API is being built in the open. We value clear communication, small reviewable changes, tests and respectful collaboration.
+Thank you for considering contributing to Shadow API! We welcome code, tests, documentation, bug reports and accessibility improvements.
 
 ## Before you start
 
-1. Read the README and `docs/architecture.md`.
-2. Check existing Issues and Pull Requests to avoid duplicate work.
-3. Comment on an issue and wait for maintainer confirmation before starting a substantial task.
-4. Ask questions when acceptance criteria or design details are unclear.
+1. Read the [README](README.md) and [architecture guide](docs/architecture.md).
 
-A maintainer assigning an issue does not guarantee that a PR will be merged; changes must meet the acceptance criteria and pass review.
+2. Check existing GitHub Issues and Pull Requests.
 
-## Ways to contribute
+3. Discuss substantial changes with a maintainer before implementation.
 
-- Code: dashboard, control-plane API, mock runtime, validation.
-- Tests: unit, integration and regression tests.
-- Documentation: setup guides, examples and explanations.
-- UX/accessibility: improve usability and keyboard access.
-- Bug reports: provide reproducible steps and expected vs actual behaviour.
+4. Confirm the issue's acceptance criteria before starting.
+
+## Development setup
+
+Prerequisites:
+
+- Git
+
+- Node.js 26.15.1
+
+- npm 12.2.3
+
+Clone the repository:
+
+```bash
+
+git clone https://github.com/Swayam-TheCoder/Shadow-Api.git
+
+cd Shadow-Api
+
+npm ci
+
+```
+
+Start development servers:
+
+```bash
+
+npm run dev
+
+```
+
+## Project structure
+
+- `apps/client`: React, Vite and TypeScript frontend.
+
+- `apps/server`: Express and TypeScript backend.
+
+- `packages/shared`: Shared schemas and types.
 
 ## Development workflow
 
 1. Fork the repository.
-2. Clone your fork.
-3. Create a focused branch from the default branch.
-4. Make a small, relevant change.
-5. Add or update tests and documentation.
-6. Run the checks available in the repository.
-7. Commit with a clear message.
-8. Push your branch and open a PR against the upstream default branch.
-9. Respond constructively to review feedback.
 
-Example commands (replace the URL and branch name with the real repository values):
+2. Clone your fork.
+
+3. Create a focused branch from `main`.
+
+4. Implement your change.
+
+5. Add or update tests and documentation.
+
+6. Run the relevant checks.
+
+7. Commit and push your changes.
+
+8. Open a Pull Request against the upstream `main` branch.
+
+Example branch commands:
 
 ```bash
-git clone https://github.com/<your-username>/shadow-api.git
-cd shadow-api
-git remote add upstream https://github.com/<organization>/shadow-api.git
+
 git switch -c feat/short-description
+
+git add .
+
+git commit -m "feat: describe your change"
+
+git push -u origin feat/short-description
+
 ```
 
-If you already cloned the upstream repository, fork it first and set `origin` to your fork; keep `upstream` pointing to the original repository.
+## Available checks
+
+```bash
+
+npm run build
+
+npm test
+
+npm run typecheck
+
+npm run format:check
+
+```
 
 ## Branch naming
 
 - `feat/short-description`
+
 - `fix/short-description`
+
 - `docs/short-description`
+
 - `test/short-description`
+
 - `chore/short-description`
 
 ## Commit messages
 
-Use concise messages with a type prefix:
+Use clear prefixes such as `feat:`, `fix:`, `docs:`, `test:` and `chore:`.
 
-- `feat: add endpoint response configuration`
-- `fix: handle unmatched mock routes`
-- `docs: explain local setup`
-- `test: cover route matching`
-- `chore: configure linting`
+## Pull Request expectations
 
-## Pull request expectations
+- Explain the problem and your implementation.
 
-A PR should:
+- Link the relevant issue when applicable.
 
-- Explain the problem and the approach.
-- Link the relevant issue (for example, `Closes #12`).
-- Be limited to one logical change where practical.
+- Keep changes focused.
+
 - Include tests for changed behaviour.
-- Update documentation when setup, API behaviour or user-facing features change.
-- Avoid unrelated formatting or dependency changes.
-- Include screenshots or a short recording for meaningful UI changes.
 
-Do not merge your own PR unless repository policy explicitly permits it. Maintainers make the final merge decision.
+- Update documentation when necessary.
 
-## Code quality and safety
+- Include screenshots for meaningful UI changes.
 
-- Validate all untrusted input at system boundaries.
-- Never execute arbitrary JavaScript supplied in a mock response or imported specification.
-- Do not commit `.env` files, tokens, passwords, private keys or real user data.
+- Respond constructively to review feedback.
+
+All PRs require maintainer review. Automated and AI reviews do not replace human review.
+
+## Code quality and security
+
+- Validate untrusted input at system boundaries.
+
+- Never execute arbitrary JavaScript supplied through mock definitions.
+
+- Never commit `.env` files, credentials, tokens or private keys.
+
 - Avoid logging secrets or sensitive request bodies.
-- Keep error responses predictable and do not expose stack traces to API clients.
-- Add tests for path matching, HTTP methods, invalid specifications and access control as relevant.
-- Do not add a dependency without explaining why it is needed.
 
-## Review process
+- Do not expose stack traces to API clients.
 
-Automated tools, including linters, tests and AI review tools, are helpers—not substitutes for human review. A green bot check does not guarantee correctness or security. Address reviewer comments or explain respectfully why a suggestion is not applicable.
+- Explain the need before adding dependencies.
 
 ## Need help?
 
-Open a GitHub Discussion or comment on the relevant issue. Include the command you ran, the relevant error output, your environment and what you expected to happen. Remove secrets and personal information before sharing logs.
+Open an issue or GitHub Discussion. Include relevant commands, errors and environment details. Remove secrets before sharing logs.

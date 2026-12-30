@@ -1,84 +1,140 @@
-# Shadow API
+﻿# Shadow API
 
-> An open-source API mocking and simulation platform for frontend developers and teams.
+An open-source API mocking and simulation platform that aims to help frontend developers and teams build and test applications without waiting for a production backend.
 
-Shadow API aims to help developers build and test frontend applications without waiting for a production backend. Users will be able to create mock endpoints manually or import an OpenAPI document, configure responses, and run a mock API.
+## Project Status
 
-## Project status
+**Foundation in progress - early development.**
 
-**Early planning / foundation stage.** This repository is a proposed project foundation. Features described as planned are not necessarily implemented yet. Check GitHub Issues and the project board for the current source of truth.
+The repository currently contains the initial frontend, backend and shared-package scaffolding, along with basic automated tests.
+
+The complete API mocking product is not implemented yet. Features described below are planned, not currently available.
 
 ## Why Shadow API?
 
-Frontend and backend development often happen in parallel. When a real endpoint is unavailable, frontend developers need reliable sample data and predictable error scenarios. Shadow API aims to provide a reusable mock backend instead of requiring every team to create one-off mocks.
+Frontend and backend development often happen in parallel. When a real API is unavailable, frontend developers need predictable responses and error scenarios to continue building and testing their applications.
+
+Shadow API aims to provide a reusable platform for creating, configuring and running mock HTTP endpoints.
 
 ## Planned MVP
 
-1. Create and manage a project.
-2. Create an endpoint by HTTP method and path.
-3. Configure a JSON response and HTTP status code.
-4. Run a mock endpoint and make requests to it.
-5. Import a valid OpenAPI document (after the manual flow is stable).
-6. Configure response delay and simulated error cases.
+- Create and manage projects.
+- Define endpoints using HTTP methods and paths.
+- Configure JSON response bodies and HTTP status codes.
+- Run mock endpoints and send HTTP requests.
+- Import supported OpenAPI documents.
+- Simulate response delays and error scenarios.
 
-Later ideas include fake data generation, request history, environments, sharing and collaboration. These are not MVP commitments.
+These are development goals, not completed features.
 
-## Proposed technology
+## Technology Stack
 
-- Frontend: React, TypeScript, Tailwind CSS
-- Backend/control plane: Node.js, Express, TypeScript
-- Database: MongoDB, Mongoose
-- OpenAPI parsing: an OpenAPI parser compatible with the supported specification version
-- Validation: Ajv / JSON Schema
-- Testing: Vitest and Supertest
-- CI: GitHub Actions
+| Area               | Technology                              |
+| ------------------ | --------------------------------------- |
+| Frontend           | React, TypeScript, Vite                 |
+| Styling            | Tailwind CSS                            |
+| Backend            | Node.js, Express, TypeScript            |
+| Database           | MongoDB, Mongoose (planned integration) |
+| Validation         | Zod                                     |
+| Testing            | Vitest, Supertest                       |
+| Package management | npm workspaces                          |
+| CI                 | GitHub Actions                          |
 
-The final versions and package choices will be recorded in the package manifests and architecture decisions.
-
-## High-level architecture
-
-- **Dashboard:** user interface for projects and endpoint configuration.
-- **Control-plane API:** validates requests and manages users, projects, endpoints and mock-response configuration.
-- **Mock runtime:** matches incoming requests to enabled endpoint definitions and returns configured responses.
-- **Database:** persists project and endpoint configuration.
-
-The initial implementation should favour a modular monolith. Do not introduce separate deployable services unless an accepted design decision explains the need.
-
-## Repository layout (target)
+## Repository Structure
 
 ```text
-shadow-api/
-├── apps/
-│   ├── dashboard/          # React client
-│   └── server/             # Express control plane and mock runtime
-├── packages/
-│   └── shared/             # Shared types and validation contracts, if needed
-├── docs/
-│   ├── architecture.md
-│   ├── getting-started.md
-│   └── decisions/
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   └── pull_request_template.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-└── README.md
+ShadowApi/
+|-- apps/
+|   |-- client/          # React frontend
+|   `-- server/          # Express backend
+|-- packages/
+|   `-- shared/          # Shared schemas and types
+|-- docs/
+|   |-- architecture.md
+|   |-- getting-started.md
+|   `-- project-scope.md
+|-- .github/
+|   `-- pull_request_template.md
+|-- CONTRIBUTING.md
+|-- README.md
+|-- package.json
+`-- tsconfig.base.json
 ```
 
-This is a target layout, not a claim that every directory already exists.
+## Getting Started
 
-## Getting started
+### Prerequisites
 
-The detailed setup guide is in [`docs/getting-started.md`](docs/getting-started.md). Until the app scaffolding is merged, there may be no runnable application yet.
+- Node.js 26.15.1
+- npm 12.2.3
+- Git
+
+Use the versions specified in `.nvmrc` and `package.json`.
+
+### Installation
+
+```bash
+git clone https://github.com/Swayam-TheCoder/Shadow-Api.git
+cd Shadow-Api
+npm install
+```
+
+### Run in development
+
+```bash
+npm run dev
+```
+
+The frontend and backend development servers are configured to run through the root workspace command.
+
+- Frontend: http://localhost:5173
+- Backend: http://localhost:4000
+
+### Verify the backend
+
+The initial backend health endpoint is:
+
+```http
+GET http://localhost:4000/api/health
+```
+
+### Available commands
+
+| Command                | Purpose                                  |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Start workspace development servers      |
+| `npm run build`        | Build shared, server and client packages |
+| `npm test`             | Run workspace tests                      |
+| `npm run typecheck`    | Run TypeScript checks                    |
+| `npm run format`       | Format repository files                  |
+| `npm run format:check` | Check formatting                         |
 
 ## Contributing
 
-Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening an issue or pull request. Start with an issue marked `good first issue` or discuss a proposed change before doing substantial work.
+Contributions are welcome!
+
+Before starting work:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Check existing issues and pull requests.
+3. Discuss substantial changes with a maintainer.
+4. Choose an issue with clear acceptance criteria.
+
+Please keep contributions focused, documented and tested.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Getting Started](docs/getting-started.md)
+- [Project Scope](docs/project-scope.md)
+- [Contribution Guidelines](CONTRIBUTING.md)
 
 ## Security
 
-Do not submit real credentials, private API keys, personal data, or production secrets. See [SECURITY.md](SECURITY.md) for vulnerability reporting instructions once that policy is established.
+Do not commit credentials, API keys, passwords, private keys or production data.
+
+Please report security vulnerabilities privately. See [SECURITY.md](SECURITY.md) for the vulnerability reporting policy.
 
 ## License
 
-License selection is pending project-owner / organization approval. Do not assume the project is licensed until a LICENSE file is added.
+This project is intended to be released under the MIT License. See [LICENSE](LICENSE) for the license terms.
