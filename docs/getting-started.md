@@ -1,69 +1,91 @@
-# Getting started
+# Getting Started
 
-## Current status
-
-This guide describes the intended local setup. The repository is in its foundation stage, so exact scripts and environment variable names must be aligned with the implementation when the first scaffolding PR is merged. Do not invent `.env` values; use `.env.example` as the source of truth.
+This guide explains how to set up and run Shadow API locally.
 
 ## Prerequisites
 
 - Git
-- Node.js LTS (use the version specified in `.nvmrc` or `package.json` once added)
-- npm
-- MongoDB local instance or an approved development database
-- VS Code or another editor
+- Node.js 26.15.1
+- npm 12.2.3
+- A code editor such as VS Code
+
+Use the versions specified in `.nvmrc`.
 
 ## Clone the repository
 
 ```bash
-git clone https://github.com/<organization>/shadow-api.git
-cd shadow-api
+git clone https://github.com/Swayam-TheCoder/Shadow-Api.git
+cd Shadow-Api
 ```
 
 ## Install dependencies
 
-Run the command documented by the root `package.json` after the workspace is created. For an npm-workspaces monorepo, this will usually be:
-
 ```bash
-npm install
+npm ci
 ```
 
-## Environment setup
-
-When `.env.example` is available:
-
-```bash
-cp .env.example .env
-```
-
-On Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Edit `.env` with local development values. Never commit `.env`.
-
-## Run and test
-
-Use the actual scripts from `package.json`. Common conventions may be:
+## Run the development servers
 
 ```bash
 npm run dev
-npm test
-npm run lint
-npm run typecheck
 ```
 
-These commands become valid only when the corresponding scripts are added. Check `package.json` first.
+The workspace starts the frontend and backend development servers.
+
+- Frontend: http://localhost:5173
+- Backend: http://localhost:4000
+
+## Verify the backend
+
+The initial health endpoint is:
+
+`GET http://localhost:4000/api/health`
+
+You can test it using PowerShell:
+
+```powershell
+Invoke-RestMethod http://localhost:4000/api/health
+```
+
+Expected response:
+
+```json
+{
+  "status": "ok",
+  "service": "shadow-api-server"
+}
+```
+
+## Available commands
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start development servers |
+| `npm run build` | Build all workspaces |
+| `npm test` | Run tests |
+| `npm run typecheck` | Run TypeScript checks |
+| `npm run format` | Format repository files |
+| `npm run format:check` | Check formatting |
+
+## Project structure
+
+- `apps/client`: React frontend.
+- `apps/server`: Express backend.
+- `packages/shared`: Shared schemas and types.
 
 ## Troubleshooting
 
-- Check Node.js version with `node -v`.
-- Check npm version with `npm -v`.
-- Confirm MongoDB is running and the connection string is correct.
-- If dependencies are inconsistent, share the exact error and lockfile state before deleting files or changing package versions.
-- Never post environment files, tokens or credentials in Issues.
+- Check Node.js with `node -v`.
+- Check npm with `npm -v`.
+- Run `npm ci` if dependencies need to be restored.
+- Check the terminal output if a development server fails to start.
+- Do not share `.env` files, credentials or access tokens in public issues.
 
 ## First contribution
 
-Start with an issue labelled `good first issue`. Confirm scope with a maintainer, create a branch, implement the smallest complete change, run available checks and open a PR using the repository template.
+1. Read [CONTRIBUTING.md](../CONTRIBUTING.md).
+2. Check open issues.
+3. Confirm the task with a maintainer.
+4. Create a focused branch.
+5. Implement and test your changes.
+6. Submit a Pull Request.

@@ -16,9 +16,9 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspaces --if-present --parallel",
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build -w @shadow-api/shared && npm run build -w @shadow-api/server && npm run build -w @shadow-api/client",
     "lint": "npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run build -w @shadow-api/shared && npm run typecheck -w @shadow-api/server && npm run typecheck -w @shadow-api/client && npm run typecheck -w @shadow-api/shared",
     "test": "npm run test --workspaces --if-present",
     "test:ci": "npm run test:ci --workspaces --if-present",
     "format": "prettier --write .",
