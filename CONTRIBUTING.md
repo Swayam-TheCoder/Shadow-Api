@@ -1,42 +1,28 @@
-# Contributing to Shadow API
-
-
+﻿# Contributing to Shadow API
 
 Thank you for considering contributing to Shadow API! We welcome code, tests, documentation, bug reports and accessibility improvements.
 
+## Before you start
 
+1. Read the [README](README.md) and [architecture guide](docs/architecture.md).
 
-\## Before you start
+2. Check existing GitHub Issues and Pull Requests.
 
+3. Discuss substantial changes with a maintainer before implementation.
 
+4. Confirm the issue's acceptance criteria before starting.
 
-1\. Read the \[README](README.md) and \[architecture guide](docs/architecture.md).
-
-2\. Check existing GitHub Issues and Pull Requests.
-
-3\. Discuss substantial changes with a maintainer before implementation.
-
-4\. Confirm the issue's acceptance criteria before starting.
-
-
-
-\## Development setup
-
-
+## Development setup
 
 Prerequisites:
 
-\- Git
+- Git
 
-\- Node.js 26.15.1
+- Node.js 26.15.1
 
-\- npm 12.2.3
-
-
+- npm 12.2.3
 
 Clone the repository:
-
-
 
 ```bash
 
@@ -48,11 +34,7 @@ npm ci
 
 ```
 
-
-
 Start development servers:
-
-
 
 ```bash
 
@@ -60,45 +42,33 @@ npm run dev
 
 ```
 
+## Project structure
 
+- `apps/client`: React, Vite and TypeScript frontend.
 
-\## Project structure
+- `apps/server`: Express and TypeScript backend.
 
+- `packages/shared`: Shared schemas and types.
 
+## Development workflow
 
-\- `apps/client`: React, Vite and TypeScript frontend.
+1. Fork the repository.
 
-\- `apps/server`: Express and TypeScript backend.
+2. Clone your fork.
 
-\- `packages/shared`: Shared schemas and types.
+3. Create a focused branch from `main`.
 
+4. Implement your change.
 
+5. Add or update tests and documentation.
 
-\## Development workflow
+6. Run the relevant checks.
 
+7. Commit and push your changes.
 
-
-1\. Fork the repository.
-
-2\. Clone your fork.
-
-3\. Create a focused branch from `main`.
-
-4\. Implement your change.
-
-5\. Add or update tests and documentation.
-
-6\. Run the relevant checks.
-
-7\. Commit and push your changes.
-
-8\. Open a Pull Request against the upstream `main` branch.
-
-
+8. Open a Pull Request against the upstream `main` branch.
 
 Example branch commands:
-
-
 
 ```bash
 
@@ -112,11 +82,7 @@ git push -u origin feat/short-description
 
 ```
 
-
-
-\## Available checks
-
-
+## Available checks
 
 ```bash
 
@@ -130,76 +96,54 @@ npm run format:check
 
 ```
 
+## Branch naming
 
+- `feat/short-description`
 
-\## Branch naming
+- `fix/short-description`
 
+- `docs/short-description`
 
+- `test/short-description`
 
-\- `feat/short-description`
+- `chore/short-description`
 
-\- `fix/short-description`
-
-\- `docs/short-description`
-
-\- `test/short-description`
-
-\- `chore/short-description`
-
-
-
-\## Commit messages
-
-
+## Commit messages
 
 Use clear prefixes such as `feat:`, `fix:`, `docs:`, `test:` and `chore:`.
 
+## Pull Request expectations
 
+- Explain the problem and your implementation.
 
-\## Pull Request expectations
+- Link the relevant issue when applicable.
 
+- Keep changes focused.
 
+- Include tests for changed behaviour.
 
-\- Explain the problem and your implementation.
+- Update documentation when necessary.
 
-\- Link the relevant issue when applicable.
+- Include screenshots for meaningful UI changes.
 
-\- Keep changes focused.
-
-\- Include tests for changed behaviour.
-
-\- Update documentation when necessary.
-
-\- Include screenshots for meaningful UI changes.
-
-\- Respond constructively to review feedback.
-
-
+- Respond constructively to review feedback.
 
 All PRs require maintainer review. Automated and AI reviews do not replace human review.
 
+## Code quality and security
 
+- Validate untrusted input at system boundaries.
 
-\## Code quality and security
+- Never execute arbitrary JavaScript supplied through mock definitions.
 
+- Never commit `.env` files, credentials, tokens or private keys.
 
+- Avoid logging secrets or sensitive request bodies.
 
-\- Validate untrusted input at system boundaries.
+- Do not expose stack traces to API clients.
 
-\- Never execute arbitrary JavaScript supplied through mock definitions.
+- Explain the need before adding dependencies.
 
-\- Never commit `.env` files, credentials, tokens or private keys.
-
-\- Avoid logging secrets or sensitive request bodies.
-
-\- Do not expose stack traces to API clients.
-
-\- Explain the need before adding dependencies.
-
-
-
-\## Need help?
-
-
+## Need help?
 
 Open an issue or GitHub Discussion. Include relevant commands, errors and environment details. Remove secrets before sharing logs.

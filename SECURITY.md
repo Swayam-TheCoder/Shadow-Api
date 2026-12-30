@@ -1,21 +1,47 @@
-﻿# Security Policy
+﻿\# Security Policy
 
-## Reporting a Vulnerability
+\## Reporting a Vulnerability
 
-Please do not report security vulnerabilities through public GitHub issues.
+Please do not report security vulnerabilities through public GitHub Issues or Pull Requests.
 
-If you discover a potential vulnerability, contact the repository maintainer privately through GitHub. Include:
+If you discover a potential vulnerability, use GitHub's \*\*Private Vulnerability Reporting\*\* feature:
 
-- A description of the vulnerability.
-- Steps to reproduce it.
-- Potential impact.
-- Any suggested mitigation, if available.
+1\. Open the Shadow API repository on GitHub.
 
-Please allow reasonable time for investigation before publicly disclosing a vulnerability.
+2\. Navigate to the \*\*Security\*\* tab.
 
-## Security Practices
+3\. Select \*\*Report a vulnerability\*\*.
 
-- Never commit credentials, tokens, passwords or private keys.
-- Validate untrusted input at application boundaries.
-- Avoid exposing internal stack traces to API clients.
-- Do not execute arbitrary user-provided JavaScript.
+4\. Submit your report privately.
+
+Please include the following information:
+
+\- A description of the vulnerability.
+
+\- Steps to reproduce it.
+
+\- Potential impact.
+
+\- Any suggested mitigation, if available.
+
+Please allow reasonable time for investigation and remediation before publicly disclosing a vulnerability.
+
+The repository maintainer will review the report and coordinate an appropriate response.
+
+\## Security Practices
+
+Contributors and maintainers should follow these practices:
+
+\- Never commit credentials, API keys, tokens, passwords, or private keys.
+
+\- Validate untrusted input at application boundaries.
+
+\- Avoid exposing internal stack traces or sensitive information to API clients.
+
+\- Never execute arbitrary user-provided JavaScript.
+
+\- Avoid logging secrets or sensitive request data.
+
+\- Keep project dependencies updated and review security advisories.
+
+\- Use environment variables for local configuration and keep `.env` files out of version control.

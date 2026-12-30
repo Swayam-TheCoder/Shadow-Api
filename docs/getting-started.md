@@ -58,14 +58,14 @@ Expected response:
 
 ## Available commands
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start development servers |
-| `npm run build` | Build all workspaces |
-| `npm test` | Run tests |
-| `npm run typecheck` | Run TypeScript checks |
-| `npm run format` | Format repository files |
-| `npm run format:check` | Check formatting |
+| Command                | Purpose                   |
+| ---------------------- | ------------------------- |
+| `npm run dev`          | Start development servers |
+| `npm run build`        | Build all workspaces      |
+| `npm test`             | Run tests                 |
+| `npm run typecheck`    | Run TypeScript checks     |
+| `npm run format`       | Format repository files   |
+| `npm run format:check` | Check formatting          |
 
 ## Project structure
 

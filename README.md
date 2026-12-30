@@ -1,11 +1,10 @@
-﻿
-# Shadow API
+﻿# Shadow API
 
 An open-source API mocking and simulation platform that aims to help frontend developers and teams build and test applications without waiting for a production backend.
 
 ## Project Status
 
-**Foundation in progress â€” early development.**
+**Foundation in progress - early development.**
 
 The repository currently contains the initial frontend, backend and shared-package scaffolding, along with basic automated tests.
 
@@ -30,36 +29,36 @@ These are development goals, not completed features.
 
 ## Technology Stack
 
-| Area | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Styling | Tailwind CSS |
-| Backend | Node.js, Express, TypeScript |
-| Database | MongoDB, Mongoose (planned integration) |
-| Validation | Zod |
-| Testing | Vitest, Supertest |
-| Package management | npm workspaces |
-| CI | GitHub Actions |
+| Area               | Technology                              |
+| ------------------ | --------------------------------------- |
+| Frontend           | React, TypeScript, Vite                 |
+| Styling            | Tailwind CSS                            |
+| Backend            | Node.js, Express, TypeScript            |
+| Database           | MongoDB, Mongoose (planned integration) |
+| Validation         | Zod                                     |
+| Testing            | Vitest, Supertest                       |
+| Package management | npm workspaces                          |
+| CI                 | GitHub Actions                          |
 
 ## Repository Structure
 
 ```text
 ShadowApi/
-â”œâ”€â”€ apps/
-â”‚   â”œâ”€â”€ client/          # React frontend
-â”‚   â””â”€â”€ server/          # Express backend
-â”œâ”€â”€ packages/
-â”‚   â””â”€â”€ shared/          # Shared schemas and types
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ architecture.md
-â”‚   â”œâ”€â”€ getting-started.md
-â”‚   â””â”€â”€ project-scope.md
-â”œâ”€â”€ .github/
-â”‚   â””â”€â”€ pull_request_template.md
-â”œâ”€â”€ CONTRIBUTING.md
-â”œâ”€â”€ README.md
-â”œâ”€â”€ package.json
-â””â”€â”€ tsconfig.base.json
+|-- apps/
+|   |-- client/          # React frontend
+|   `-- server/          # Express backend
+|-- packages/
+|   `-- shared/          # Shared schemas and types
+|-- docs/
+|   |-- architecture.md
+|   |-- getting-started.md
+|   `-- project-scope.md
+|-- .github/
+|   `-- pull_request_template.md
+|-- CONTRIBUTING.md
+|-- README.md
+|-- package.json
+`-- tsconfig.base.json
 ```
 
 ## Getting Started
@@ -101,14 +100,14 @@ GET http://localhost:4000/api/health
 
 ### Available commands
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Start workspace development servers |
-| `npm run build` | Build shared, server and client packages |
-| `npm test` | Run workspace tests |
-| `npm run typecheck` | Run TypeScript checks |
-| `npm run format` | Format repository files |
-| `npm run format:check` | Check formatting |
+| Command                | Purpose                                  |
+| ---------------------- | ---------------------------------------- |
+| `npm run dev`          | Start workspace development servers      |
+| `npm run build`        | Build shared, server and client packages |
+| `npm test`             | Run workspace tests                      |
+| `npm run typecheck`    | Run TypeScript checks                    |
+| `npm run format`       | Format repository files                  |
+| `npm run format:check` | Check formatting                         |
 
 ## Contributing
 

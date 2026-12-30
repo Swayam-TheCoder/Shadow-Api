@@ -15,7 +15,7 @@
     "packages/shared"
   ],
   "scripts": {
-    "dev": "npm run dev --workspaces --if-present --parallel",
+    "dev": "concurrently \"npm run dev -w @shadow-api/client\" \"npm run dev -w @shadow-api/server\"",
     "build": "npm run build -w @shadow-api/shared && npm run build -w @shadow-api/server && npm run build -w @shadow-api/client",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run build -w @shadow-api/shared && npm run typecheck -w @shadow-api/server && npm run typecheck -w @shadow-api/client && npm run typecheck -w @shadow-api/shared",
@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "concurrently": "10.1.0",
     "eslint": "10.17.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",
